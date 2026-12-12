@@ -18,7 +18,7 @@ Client-only Vite + React 19 SPA ("Probador AR"): target-image editor → fake `.
 - Persisted to `localStorage` key `probador_ar_state_v1`. Bump the suffix when changing the persisted shape. Quota errors are swallowed intentionally.
 - `markDirty()` invalidates the compiled bundle on add/remove/restore-defaults but **not** on editing `title`/`subtitle` — that asymmetry is intentional.
 - `LoadingView` runs real `analyzeTargetFeatures` per target interleaved with fake delays; its bottom tab strip manually overrides the compile phase.
-- `CameraView` uses `simMode: target | scan | err` tabs. `is360Immersive` toggles **Vista 360°** vs **Portal AR**. Real `getUserMedia` only starts from "Activar cámara real" in the Guía tab, and media tracks are stopped on unmount.
+- `CameraView` uses `simMode: target | scan | err` tabs. `is360Immersive` toggles **Vista 360°** vs **Portal AR**. Real `getUserMedia` only starts from "Activar cámara real" in the Guía tab, and media tracks are stopped on unmount. In Vista 360° an "Activar movimiento" button enables gyroscope panning via `hooks/useDeviceOrientation.ts` (iOS permission prompt + `deviceorientation` deltas smoothed into `panX`/`panY`); it disables pointer drag while active and falls back to touch if unsupported/denied.
 - `utils/mindCompiler.ts` is fake: real 128×128 canvas gradient analysis for `featurePoints`/`contrastScore`, but bundle size is estimated (~224 kB/target) and `downloadMindFile` writes JSON tagged `probador-ar-mind-v2`, not a real MindAR binary. Importing a genuine binary `.mind` is accepted with empty descriptors.
 
 ## UI / design rules

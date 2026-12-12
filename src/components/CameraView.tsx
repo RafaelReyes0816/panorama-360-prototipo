@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CAMERA_FEED_SCENE_URL } from '../data/defaultTargets';
 import { CompiledMindBundle, TargetItem } from '../types/ar';
 import { downloadMindFile } from '../utils/mindCompiler';
+import { useDeviceOrientation } from '../hooks/useDeviceOrientation';
 import { ResilientImage } from './ResilientImage';
 
 interface CameraViewProps {
@@ -23,6 +24,25 @@ export const CameraView: React.FC<CameraViewProps> = ({
   const [panY, setPanY] = useState(50);
   const [dragging, setDragging] = useState(false);
   const [savedMind, setSavedMind] = useState(false);
+
+  // Device-orientation target, smoothed into panX/panY on each animation frame.
+  const motionTargetRef = useRef({ x: 50, y: 50 });
+  const motionFrameRef = useRef<number | null>(null);
+
+  const {
+    supported: motionSupported,
+    status: motionStatus,
+    enabled: motionEnabled,
+    enable: enableMotion,
+    disable: disableMotion,
+  } = useDeviceOrientation({
+    onDelta: ({ deltaAlpha, deltaBeta }) => {
+      motionTargetRef.current = {
+        x: motionTargetRef.current.x + deltaAlpha * (100 / 360),
+        y: Math.max(15, Math.min(85, motionTargetRef.current.y + deltaBeta * 0.5)),
+      };
+    },
+  });
 
   // Optional live device camera stream in Portal AR / Guía mode
   const [liveCameraActive, setLiveCameraActive] = useState(false);
@@ -50,6 +70,50 @@ export const CameraView: React.FC<CameraViewProps> = ({
       }
     };
   }, [liveStream]);
+
+  // Motion is only meaningful in the immersive target view.
+  useEffect(() => {
+    if (!is360Immersive || simMode.kind !== 'target') {
+      disableMotion();
+    }
+  }, [is360Immersive, simMode.kind, disableMotion]);
+
+  // Smoothly follow the sensor target while motion mode is active.
+  useEffect(() => {
+    if (!motionEnabled) {
+      if (motionFrameRef.current !== null) {
+        cancelAnimationFrame(motionFrameRef.current);
+        motionFrameRef.current = null;
+      }
+      return;
+    }
+
+    motionTargetRef.current = { x: panX, y: panY };
+    setDragging(false);
+
+    const tick = () => {
+      setPanX((prev) => {
+        const diff = motionTargetRef.current.x - prev;
+        return Math.abs(diff) < 0.01 ? prev : prev + diff * 0.2;
+      });
+      setPanY((prev) => {
+        const diff = motionTargetRef.current.y - prev;
+        return Math.abs(diff) < 0.01 ? prev : prev + diff * 0.2;
+      });
+      motionFrameRef.current = requestAnimationFrame(tick);
+    };
+
+    motionFrameRef.current = requestAnimationFrame(tick);
+
+    return () => {
+      if (motionFrameRef.current !== null) {
+        cancelAnimationFrame(motionFrameRef.current);
+        motionFrameRef.current = null;
+      }
+    };
+    // panX/panY are read only when motion mode is toggled on; intentionally omitted.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [motionEnabled]);
 
   const stopLiveCamera = () => {
     if (liveStream) {
@@ -160,14 +224,15 @@ export const CameraView: React.FC<CameraViewProps> = ({
       {/* Full-Bleed Interactive 360° Immersive Layer */}
       {isTargetMode && is360Immersive && activeTarget && (
         <div
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerEnd}
-          onPointerCancel={handlePointerEnd}
+          onPointerDown={motionEnabled ? undefined : handlePointerDown}
+          onPointerMove={motionEnabled ? undefined : handlePointerMove}
+          onPointerUp={motionEnabled ? undefined : handlePointerEnd}
+          onPointerCancel={motionEnabled ? undefined : handlePointerEnd}
           className="pano-360-viewport absolute inset-0 w-full h-full z-0 select-none"
           style={{
             backgroundImage: `url('${activeTarget.imageUrl}')`,
             backgroundPosition: `${panX}% ${panY}%`,
+            cursor: motionEnabled ? 'default' : 'grab',
           }}
           aria-label="Vista inmersiva 360 grados de la imagen"
         >
@@ -236,10 +301,75 @@ export const CameraView: React.FC<CameraViewProps> = ({
             </div>
             <span className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest/85 border border-dark-outline-variant text-dark-on-surface">
               <span className="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">
-                swipe
+                {motionEnabled ? 'screen_rotation' : 'swipe'}
               </span>
-              <span className="font-label text-label-sm">Arrastra para explorar en 360°</span>
+              <span className="font-label text-label-sm">
+                {motionEnabled
+                  ? 'Mueve tu celular para explorar en 360°'
+                  : 'Arrastra para explorar en 360°'}
+              </span>
             </span>
+
+            <div className="pointer-events-auto flex flex-col items-center gap-gutter-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  if (motionEnabled) {
+                    disableMotion();
+                  } else {
+                    void enableMotion();
+                  }
+                }}
+                disabled={!motionSupported || motionStatus === 'requesting'}
+                aria-pressed={motionEnabled}
+                aria-label={
+                  motionEnabled
+                    ? 'Desactivar control por movimiento'
+                    : 'Activar control por movimiento'
+                }
+                className={
+                  motionEnabled
+                    ? 'min-h-10 px-gutter-md py-gutter-xs rounded-full bg-success text-on-success border border-success inline-flex items-center gap-gutter-xs cursor-pointer'
+                    : 'min-h-10 px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest/90 text-dark-secondary border border-dark-outline-variant inline-flex items-center gap-gutter-xs transition-colors duration-state-change hover:border-dark-secondary cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed'
+                }
+              >
+                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  {motionEnabled ? 'touch_app' : 'screen_rotation'}
+                </span>
+                <span className="font-label text-label-sm">
+                  {motionStatus === 'requesting'
+                    ? 'Solicitando…'
+                    : motionEnabled
+                      ? 'Usar dedo'
+                      : 'Activar movimiento'}
+                </span>
+              </button>
+
+              {!motionSupported && (
+                <span
+                  role="status"
+                  className="font-label text-label-sm text-dark-on-surface-variant text-center max-w-xs"
+                >
+                  Este dispositivo no soporta control por movimiento.
+                </span>
+              )}
+              {motionSupported && motionStatus === 'denied' && (
+                <span
+                  role="status"
+                  className="font-label text-label-sm text-dark-error text-center max-w-xs"
+                >
+                  Permiso de movimiento denegado. Puedes explorar con el dedo.
+                </span>
+              )}
+              {motionSupported && motionStatus === 'unavailable' && (
+                <span
+                  role="status"
+                  className="font-label text-label-sm text-dark-on-surface-variant text-center max-w-xs"
+                >
+                  No se detectó movimiento. Puedes explorar con el dedo.
+                </span>
+              )}
+            </div>
           </div>
         )}
 

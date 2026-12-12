@@ -47,11 +47,13 @@ La primera vez el navegador mostrará una advertencia por el certificado autofir
 2. En el móvil, abre `https://<IP-LAN-de-la-computadora>:3000`.
 3. Acepta la advertencia del certificado autofirmado.
 4. Entra a la cámara y pulsa **Activar cámara real** (pestaña **Guía**).
+5. En **Vista 360°** pulsa **Activar movimiento** y mueve el celular para mirar alrededor. En iPhone/iPad Safari aparecerá un permiso de movimiento que debes aceptar. Si no hay sensor o lo deniegas, sigue funcionando el arrastre con el dedo.
 
 ## Estructura
 
 - `src/App.tsx`: estado global y máquina de pantallas (`editor | loading | camera`).
 - `src/components/`: `EditorView`, `LoadingView`, `CameraView` y `ResilientImage`.
+- `src/hooks/useDeviceOrientation.ts`: permiso iOS y deltas del giroscopio para la Vista 360°.
 - `src/utils/mindCompiler.ts`: análisis de imágenes y compilador `.mind` simulado.
 - `src/index.css`: tema Tailwind v4 (dark-only) y efectos 360°.
 - `design/*.html`: mockups visuales de referencia por pantalla.
