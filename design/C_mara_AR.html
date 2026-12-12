@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cámara AR — Probador AR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="96761a603a43381c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'light-primary': '#9D4300',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F97316',
+        'light-on-primary-container': '#582200',
+        'light-secondary': '#00668A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#40C2FD',
+        'light-on-secondary-container': '#004D6A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EFE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-on-surface-variant': '#584237',
+        'light-outline': '#8C7164',
+        'light-outline-variant': '#E0C0B1',
+        'dark-primary': '#FFB690',
+        'dark-on-primary': '#552100',
+        'dark-primary-container': '#F97316',
+        'dark-on-primary-container': '#582200',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161311',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#E9E1DD',
+        'dark-on-surface-variant': '#E0C0B1',
+        'dark-outline': '#A78B7D',
+        'dark-outline-variant': '#584237',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .pano-360-viewport {
+      background-size: auto 135%;
+      background-repeat: repeat-x;
+      background-position: 50% 50%;
+      cursor: grab;
+      touch-action: none;
+    }
+    .pano-360-viewport:active {
+      cursor: grabbing;
+    }
+    .pano-sphere-orb {
+      background-size: auto 100%;
+      background-repeat: repeat-x;
+      animation: orbitTexture 16s linear infinite;
+      box-shadow: inset -18px -12px 32px rgba(16, 14, 12, 0.78), inset 10px 8px 24px rgba(255, 182, 144, 0.22);
+    }
+    @keyframes orbitTexture {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pano-sphere-orb { animation: none; background-position: 50% 50%; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-lg mx-auto relative flex flex-col justify-between overflow-hidden bg-dark-surface-container-lowest">
+
+    <!-- Simulated Live Camera Feed (visible in Portal AR, Guía, Error) -->
+    <img id="camera-feed" src="https://lh3.googleusercontent.com/aida/ALJJyrDI_QwUj2uS0_2BBJ9pcV9qXwdskZGqwjn0EacRF2aCa2R3HuxwkuE7wA-JpsWw-Kjuy82TDHAVQhmBZcXxGMMaJAUjUluo1YsIhkiIvK0jYavtBs37ly5DIgKspRGUkStjw9ALwi9DLgZqMGshoRQidC_GIQxjzOMDUAkx_4N2D0ztEn2CyjFo5IaAKwUHpYd58aQQqGaS5TH2BJTH34siwqdCTtDi8DUN-WrRls6G_yKcOPv6nyhnnM84" alt="Vista previa de cámara apuntando a un cartel en galería" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="2169468244fc63b9===../../images/camera_feed_scene.jpg">
+
+    <!-- Full-Bleed Interactive 360° Immersive Layer (visible in 360° Inmersivo mode) -->
+    <div id="pano-360-layer" class="pano-360-viewport absolute inset-0 w-full h-full z-0" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCJ06f97B6_tBdbhqwD9WUnNSDRjZVHpykMdxTSP-5npz5YD34W3XVnHJv9Z6D_IMS-yiyACsaQghYVmXd_nXpRXJybwLQOD_v0LeZjy7p_nXvgqmqdZzpeJX7IA4iwMoclSWV9xlNmv_BCi3QvrEwmHaIZdTbE1gJoNUi3wj7k6MnNscDe9btxA-P6gjWadsTQKjhdKmKNNthDU5rlWW6979Q22MzXV66-3MgVGZpAZ_nnUdMKrHNCdWvb&#39;);" aria-label="Vista inmersiva 360 grados de la imagen" data-stitch-original-style="c8e150c0f9ab3bea===../../images/target_exposicion.jpg">
+      <!-- Spherical depth vignette & subtle horizon reticle -->
+      <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-dark-surface-container-lowest/75 via-transparent to-dark-surface-container-lowest/90"></div>
+      <div class="absolute inset-y-0 left-0 w-10 pointer-events-none bg-gradient-to-r from-dark-surface-container-lowest/60 to-transparent"></div>
+      <div class="absolute inset-y-0 right-0 w-10 pointer-events-none bg-gradient-to-l from-dark-surface-container-lowest/60 to-transparent"></div>
+    </div>
+
+    <!-- Subtle top/bottom legibility scrims -->
+    <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-dark-surface-container-lowest/90 to-transparent pointer-events-none z-10"></div>
+    <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-dark-surface-container-lowest/95 via-dark-surface-container-lowest/70 to-transparent pointer-events-none z-10"></div>
+
+    <!-- Top Camera Bar -->
+    <header class="relative z-20 px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-11 px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant inline-flex items-center gap-gutter-xs transition-colors duration-state-change hover:bg-dark-surface-container-highest">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Editar imágenes</span>
+      </button>
+
+      <div class="flex items-center gap-gutter-xs">
+        <span id="tracking-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">360</span>
+          <span id="tracking-badge-text" data-design-text-token="label-sm">360° · #1</span>
+        </span>
+
+        <button id="cam-download-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Descargar archivo .mind" class="w-11 h-11 rounded bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant inline-flex items-center justify-center transition-colors duration-state-change hover:border-dark-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center AR / 360° Stage -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-page-margin pointer-events-none">
+
+      <!-- 360° Immersive HUD Reticle & Azimuth Compass -->
+      <div id="hud-360" class="flex flex-col items-center gap-gutter-md">
+        <div class="w-56 h-56 rounded-full border border-dark-primary/40 flex items-center justify-center relative">
+          <span class="w-2 h-2 rounded-full bg-dark-primary"></span>
+          <span class="absolute top-2 px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-lowest/90 border border-dark-outline-variant font-mono text-mono-sm text-dark-primary tabular-nums" id="azimuth-readout" data-design-text-token="mono-sm">180° · 360°</span>
+          <span class="absolute -left-2 top-1/2 -translate-y-1/2 w-3 h-0.5 bg-dark-secondary"></span>
+          <span class="absolute -right-2 top-1/2 -translate-y-1/2 w-3 h-0.5 bg-dark-secondary"></span>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest/85 border border-dark-outline-variant text-dark-on-surface">
+          <span class="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">swipe</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Arrastra para explorar en 360°</span>
+        </span>
+      </div>
+
+      <!-- Portal AR Mode (Camera feed + Floating 360° Sphere over Target) -->
+      <div id="ar-overlay" class="hidden relative w-64 h-44 flex items-center justify-center">
+        <div id="ar-plane" class="absolute inset-0 rounded border-2 border-dark-primary bg-dark-primary-container/15">
+          <span class="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-dark-secondary"></span>
+          <span class="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-dark-secondary"></span>
+          <span class="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-dark-secondary"></span>
+          <span class="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-dark-secondary"></span>
+        </div>
+
+        <!-- Floating 360° Textured Sphere -->
+        <div id="ar-sphere-orb" class="pano-sphere-orb relative z-10 w-24 h-24 rounded-full border border-dark-primary" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCJ06f97B6_tBdbhqwD9WUnNSDRjZVHpykMdxTSP-5npz5YD34W3XVnHJv9Z6D_IMS-yiyACsaQghYVmXd_nXpRXJybwLQOD_v0LeZjy7p_nXvgqmqdZzpeJX7IA4iwMoclSWV9xlNmv_BCi3QvrEwmHaIZdTbE1gJoNUi3wj7k6MnNscDe9btxA-P6gjWadsTQKjhdKmKNNthDU5rlWW6979Q22MzXV66-3MgVGZpAZ_nnUdMKrHNCdWvb&#39;);" data-stitch-original-style="c8e150c0f9ab3bea===../../images/target_exposicion.jpg"></div>
+      </div>
+
+      <!-- Guide Banner (visible when no target detected) -->
+      <div id="guide-banner" class="hidden max-w-xs rounded bg-dark-surface-container-lowest/90 border border-dark-outline-variant px-gutter-lg py-gutter-md text-center flex flex-col items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-headline-sm text-dark-secondary" aria-hidden="true">qr_code_scanner</span>
+        <p class="font-title text-title-md text-dark-on-surface text-balance" data-design-text-token="title-md">
+          Apunta la cámara a una de tus imágenes
+        </p>
+      </div>
+
+      <!-- Camera Error Card (visible on simulated NotAllowedError) -->
+      <div id="error-banner" class="hidden max-w-xs rounded bg-dark-error-container border border-dark-error px-gutter-lg py-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-lg-mobile text-dark-on-error-container" aria-hidden="true">videocam_off</span>
+        <h2 class="font-title text-title-md text-dark-on-error-container" data-design-text-token="title-md">Permiso de cámara denegado</h2>
+        <p class="text-body-sm text-dark-on-error-container text-pretty" data-design-text-token="body-sm">
+          Activa el acceso a la cámara en los ajustes del navegador para probar tus imágenes en AR.
+        </p>
+      </div>
+    </main>
+
+    <!-- Bottom Panel + Immersion Toggle + State Preview Switcher -->
+    <footer class="relative z-20 px-page-margin pb-gutter-lg flex flex-col gap-gutter-sm">
+
+      <!-- Active Target Info Panel (Panel.jsx) -->
+      <article id="active-panel" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-dark-surface-container/95 rounded border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0 flex-1">
+          <div class="w-12 h-12 rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden shrink-0">
+            <img id="panel-thumb" src="https://lh3.googleusercontent.com/aida/ALJJyrCJ06f97B6_tBdbhqwD9WUnNSDRjZVHpykMdxTSP-5npz5YD34W3XVnHJv9Z6D_IMS-yiyACsaQghYVmXd_nXpRXJybwLQOD_v0LeZjy7p_nXvgqmqdZzpeJX7IA4iwMoclSWV9xlNmv_BCi3QvrEwmHaIZdTbE1gJoNUi3wj7k6MnNscDe9btxA-P6gjWadsTQKjhdKmKNNthDU5rlWW6979Q22MzXV66-3MgVGZpAZ_nnUdMKrHNCdWvb" alt="Miniatura del target activo" class="w-full h-full object-cover block" data-stitch-original-src="c8e150c0f9ab3bea===../../images/target_exposicion.jpg">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-highest text-dark-on-surface font-mono text-mono-sm tabular-nums">
+                <span id="panel-index" data-design-text-token="mono-sm">#1</span>
+              </span>
+              <h2 id="panel-title" class="font-title text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">Cartel Exposición</h2>
+            </div>
+            <p id="panel-text" class="text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">
+              Sala 2 — Arquitectura Brutalista y Luz Natural
+            </p>
+          </div>
+        </div>
+
+        <button id="toggle-view-btn" type="button" class="min-h-10 px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high text-dark-secondary border border-dark-outline-variant inline-flex items-center gap-gutter-xs shrink-0 transition-colors duration-state-change hover:border-dark-secondary">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">view_in_ar</span>
+          <span id="toggle-view-label" class="font-label text-label-sm" data-design-text-token="label-sm">Portal AR</span>
+        </button>
+      </article>
+
+      <!-- Prototype State Switcher (lets reviewer inspect all states) -->
+      <div class="bg-dark-surface-container-lowest/90 rounded border border-dark-outline-variant p-gutter-xs grid grid-cols-4 gap-gutter-xs" role="tablist" aria-label="Simular estado de cámara">
+        <button type="button" data-sim="t1" class="sim-tab min-h-9 px-gutter-xs py-gutter-xs rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Target 1</button>
+        <button type="button" data-sim="t2" class="sim-tab min-h-9 px-gutter-xs py-gutter-xs rounded-sm text-dark-on-surface-variant font-label text-label-sm hover:bg-dark-surface-container">Target 2</button>
+        <button type="button" data-sim="scan" class="sim-tab min-h-9 px-gutter-xs py-gutter-xs rounded-sm text-dark-on-surface-variant font-label text-label-sm hover:bg-dark-surface-container">Guía</button>
+        <button type="button" data-sim="err" class="sim-tab min-h-9 px-gutter-xs py-gutter-xs rounded-sm text-dark-on-surface-variant font-label text-label-sm hover:bg-dark-surface-container">Error</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="c8e150c0f9ab3bea===../../images/target_exposicion.jpg|||21c020afb99d237b===../../images/target_producto.jpg">
+    (function () {
+      const panoLayer = document.getElementById('pano-360-layer');
+      const hud360 = document.getElementById('hud-360');
+      const azimuthReadout = document.getElementById('azimuth-readout');
+      const arOverlay = document.getElementById('ar-overlay');
+      const arPlane = document.getElementById('ar-plane');
+      const arSphereOrb = document.getElementById('ar-sphere-orb');
+      const guideBanner = document.getElementById('guide-banner');
+      const errorBanner = document.getElementById('error-banner');
+      const activePanel = document.getElementById('active-panel');
+      const trackingBadge = document.getElementById('tracking-badge');
+      const trackingBadgeText = document.getElementById('tracking-badge-text');
+      const panelThumb = document.getElementById('panel-thumb');
+      const panelIndex = document.getElementById('panel-index');
+      const panelTitle = document.getElementById('panel-title');
+      const panelText = document.getElementById('panel-text');
+      const toggleViewBtn = document.getElementById('toggle-view-btn');
+      const toggleViewLabel = document.getElementById('toggle-view-label');
+      const tabs = document.querySelectorAll('.sim-tab');
+
+      let currentMode = 't1';
+      let is360Immersive = true;
+      let panX = 50;
+      let panY = 50;
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      function updatePanVisual() {
+        panoLayer.style.backgroundPosition = `${panX}% ${panY}%`;
+        const deg = Math.round((((panX % 100) + 100) % 100) * 3.6);
+        azimuthReadout.textContent = `${deg}° · 360°`;
+      }
+
+      panoLayer.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        panoLayer.setPointerCapture(e.pointerId);
+      });
+
+      panoLayer.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        startX = e.clientX;
+        startY = e.clientY;
+        panX -= dx * 0.25;
+        panY = Math.max(15, Math.min(85, panY - dy * 0.18));
+        updatePanVisual();
+      });
+
+      panoLayer.addEventListener('pointerup', () => { dragging = false; });
+      panoLayer.addEventListener('pointercancel', () => { dragging = false; });
+
+      function renderState() {
+        tabs.forEach((btn) => {
+          const active = btn.dataset.sim === currentMode;
+          btn.className = active
+            ? 'sim-tab min-h-9 px-gutter-xs py-gutter-xs rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm'
+            : 'sim-tab min-h-9 px-gutter-xs py-gutter-xs rounded-sm text-dark-on-surface-variant font-label text-label-sm hover:bg-dark-surface-container';
+        });
+
+        panoLayer.classList.add('hidden');
+        hud360.classList.add('hidden');
+        arOverlay.classList.add('hidden');
+        guideBanner.classList.add('hidden');
+        errorBanner.classList.add('hidden');
+        activePanel.classList.add('hidden');
+
+        if (currentMode === 't1' || currentMode === 't2') {
+          const isT1 = currentMode === 't1';
+          const imgPath = isT1 ? 'https://lh3.googleusercontent.com/aida/ALJJyrCJ06f97B6_tBdbhqwD9WUnNSDRjZVHpykMdxTSP-5npz5YD34W3XVnHJv9Z6D_IMS-yiyACsaQghYVmXd_nXpRXJybwLQOD_v0LeZjy7p_nXvgqmqdZzpeJX7IA4iwMoclSWV9xlNmv_BCi3QvrEwmHaIZdTbE1gJoNUi3wj7k6MnNscDe9btxA-P6gjWadsTQKjhdKmKNNthDU5rlWW6979Q22MzXV66-3MgVGZpAZ_nnUdMKrHNCdWvb' : 'https://lh3.googleusercontent.com/aida/ALJJyrCMXqpU8g9CehaHrRTkQTjwKb-opNzP2NIWug9fLNzLuCWZfy3kjBd2y74kRhieTx8qf-vIyqXqrPOHV0TqsJADVnG0WlCApZFQHRbA5cJ6WeVBz0EGaJPP4UOVm8QkgvvQS-haHnWSqMRhP6Jrr1D8sfX5q63KNkeXN_olx_bCDgs029KzVpeObgzL_Q0fLdqlXebe7U33wBlqOdS6XJiNpJMeve47boxbZz1xKjy_j5_rdipJkuqfIg';
+          panoLayer.style.backgroundImage = `url('${imgPath}')`;
+          arSphereOrb.style.backgroundImage = `url('${imgPath}')`;
+          panelThumb.src = imgPath;
+          panelIndex.textContent = isT1 ? '#1' : '#2';
+          panelTitle.textContent = isT1 ? 'Cartel Exposición' : 'Etiqueta Café Origen';
+          panelText.textContent = isT1
+            ? 'Sala 2 — Arquitectura Brutalista y Luz Natural'
+            : 'Tueste medio · Notas de cacao y naranja';
+
+          activePanel.classList.remove('hidden');
+          trackingBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm';
+
+          if (is360Immersive) {
+            panoLayer.classList.remove('hidden');
+            hud360.classList.remove('hidden');
+            trackingBadgeText.textContent = `360° · ${isT1 ? '#1' : '#2'}`;
+            toggleViewLabel.textContent = 'Portal AR';
+          } else {
+            arOverlay.classList.remove('hidden');
+            arOverlay.className = isT1
+              ? 'relative w-64 h-44 flex items-center justify-center'
+              : 'relative w-44 h-64 flex items-center justify-center';
+            arPlane.className = isT1
+              ? 'absolute inset-0 rounded border-2 border-dark-primary bg-dark-primary-container/15'
+              : 'absolute inset-0 rounded border-2 border-dark-secondary bg-dark-secondary-container/15';
+            trackingBadgeText.textContent = `Detectado · ${isT1 ? '#1' : '#2'}`;
+            toggleViewLabel.textContent = 'Vista 360°';
+          }
+        } else if (currentMode === 'scan') {
+          guideBanner.classList.remove('hidden');
+          trackingBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm border border-dark-outline-variant';
+          trackingBadgeText.textContent = 'Buscando…';
+        } else if (currentMode === 'err') {
+          errorBanner.classList.remove('hidden');
+          trackingBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm';
+          trackingBadgeText.textContent = 'Sin cámara';
+        }
+      }
+
+      toggleViewBtn.addEventListener('click', () => {
+        is360Immersive = !is360Immersive;
+        renderState();
+      });
+
+      tabs.forEach((btn) => btn.addEventListener('click', () => {
+        currentMode = btn.dataset.sim;
+        renderState();
+      }));
+
+      updatePanVisual();
+      renderState();
+    })();
+  </script>
+
+
+</body></html>

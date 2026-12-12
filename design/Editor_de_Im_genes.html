@@ -1,0 +1,468 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor de Imágenes — Probador AR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="96761a603a43381c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'light-primary': '#9D4300',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F97316',
+        'light-on-primary-container': '#582200',
+        'light-secondary': '#00668A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#40C2FD',
+        'light-on-secondary-container': '#004D6A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EFE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-on-surface-variant': '#584237',
+        'light-outline': '#8C7164',
+        'light-outline-variant': '#E0C0B1',
+        'dark-primary': '#FFB690',
+        'dark-on-primary': '#552100',
+        'dark-primary-container': '#F97316',
+        'dark-on-primary-container': '#582200',
+        'dark-secondary': '#7BD0FF',
+        'dark-on-secondary': '#00354A',
+        'dark-secondary-container': '#00A6E0',
+        'dark-on-secondary-container': '#00374D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161311',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#E9E1DD',
+        'dark-on-surface-variant': '#E0C0B1',
+        'dark-outline': '#A78B7D',
+        'dark-outline-variant': '#584237',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-lg mx-auto flex flex-col bg-dark-surface">
+
+    <!-- Compact Header -->
+    <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded bg-dark-primary-container text-dark-on-primary-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_in_ar</span>
+        </span>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-lg-mobile text-dark-on-surface text-balance" data-design-text-token="headline-lg-mobile">Probador AR</h1>
+          <span id="header-count" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2 imágenes · máx. 1000 px</span>
+        </div>
+      </div>
+
+      <!-- Import .mind secondary action -->
+      <label class="cursor-pointer shrink-0">
+        <input id="import-mind-input" type="file" accept=".mind" class="sr-only">
+        <span data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-11 px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-dark-surface-container-highest">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload_file</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Importar .mind</span>
+        </span>
+      </label>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg pb-36">
+
+      <!-- Add Images Trigger -->
+      <section aria-label="Agregar imágenes objetivo" class="flex flex-col gap-gutter-sm">
+        <label class="cursor-pointer block">
+          <input id="add-images-input" type="file" accept="image/*" multiple class="sr-only">
+          <div class="w-full min-h-14 px-gutter-lg py-gutter-md rounded bg-dark-surface-container-low border border-dashed border-dark-outline hover:border-dark-primary transition-colors duration-state-change flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded bg-dark-surface-container-high text-dark-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add_photo_alternate</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Agregar imágenes</span>
+                <span class="text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">PNG, JPG o panorámica · vista 360° en cámara</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </div>
+        </label>
+      </section>
+
+      <!-- Compilation Progress Banner (hidden by default until compiling or ready) -->
+      <section id="progress-section" class="hidden" aria-live="polite">
+        <!-- COMPONENT: loading-linear -->
+        <div id="progress-card" data-component-id="loading-linear" data-component-type="loading" data-component-variant="linear" class="bg-dark-surface-container rounded border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="progress-label" class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Preparando compilador…</span>
+            <span id="progress-percent" class="font-mono text-mono-md text-dark-primary tabular-nums" data-design-text-token="mono-md">WebGL</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-dark-surface-container-highest overflow-hidden">
+            <div id="progress-fill" class="h-full bg-dark-secondary rounded-full animate-pulse" style="width: 35%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Target Image Cards List -->
+      <section aria-label="Lista de imágenes" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Imágenes objetivo</h2>
+          <span id="dirty-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Sin compilar</span>
+          </span>
+        </div>
+
+        <div id="target-list" class="grid grid-cols-1 gap-gutter-md">
+          <!-- Card 1 -->
+          <article data-target-id="1" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-dark-surface-container rounded border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-20 rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJ06f97B6_tBdbhqwD9WUnNSDRjZVHpykMdxTSP-5npz5YD34W3XVnHJv9Z6D_IMS-yiyACsaQghYVmXd_nXpRXJybwLQOD_v0LeZjy7p_nXvgqmqdZzpeJX7IA4iwMoclSWV9xlNmv_BCi3QvrEwmHaIZdTbE1gJoNUi3wj7k6MnNscDe9btxA-P6gjWadsTQKjhdKmKNNthDU5rlWW6979Q22MzXV66-3MgVGZpAZ_nnUdMKrHNCdWvb" alt="Miniatura de Cartel Exposición" class="w-full h-auto object-cover block" data-stitch-original-src="c8e150c0f9ab3bea===../../images/target_exposicion.jpg">
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-highest text-dark-on-surface font-mono text-mono-sm tabular-nums">
+                    <span class="target-index" data-design-text-token="mono-sm">#1</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">900×600</span>
+                </div>
+                <p class="text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">cartel_exposicion.jpg</p>
+              </div>
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Quitar imagen 1" class="remove-btn w-11 h-11 rounded bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant inline-flex items-center justify-center shrink-0 transition-colors duration-state-change hover:text-dark-error hover:border-dark-error active:scale-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-gutter-sm">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Nombre visible</span>
+                <input type="text" value="Cartel Exposición" placeholder="Nombre de la imagen" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Texto opcional</span>
+                <input type="text" value="Sala 2 — Arquitectura Brutalista y Luz Natural" placeholder="Descripción breve al detectar" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+              </label>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-target-id="2" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-dark-surface-container rounded border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-16 rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMXqpU8g9CehaHrRTkQTjwKb-opNzP2NIWug9fLNzLuCWZfy3kjBd2y74kRhieTx8qf-vIyqXqrPOHV0TqsJADVnG0WlCApZFQHRbA5cJ6WeVBz0EGaJPP4UOVm8QkgvvQS-haHnWSqMRhP6Jrr1D8sfX5q63KNkeXN_olx_bCDgs029KzVpeObgzL_Q0fLdqlXebe7U33wBlqOdS6XJiNpJMeve47boxbZz1xKjy_j5_rdipJkuqfIg" alt="Miniatura de Etiqueta Café Origen" class="w-full h-auto object-cover block" data-stitch-original-src="21c020afb99d237b===../../images/target_producto.jpg">
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-highest text-dark-on-surface font-mono text-mono-sm tabular-nums">
+                    <span class="target-index" data-design-text-token="mono-sm">#2</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">500×800</span>
+                </div>
+                <p class="text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">etiqueta_cafe_origen.jpg</p>
+              </div>
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Quitar imagen 2" class="remove-btn w-11 h-11 rounded bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant inline-flex items-center justify-center shrink-0 transition-colors duration-state-change hover:text-dark-error hover:border-dark-error active:scale-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-gutter-sm">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Nombre visible</span>
+                <input type="text" value="Etiqueta Café Origen" placeholder="Nombre de la imagen" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Texto opcional</span>
+                <input type="text" value="Tueste medio · Notas de cacao y naranja" placeholder="Descripción breve al detectar" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+              </label>
+            </div>
+          </article>
+        </div>
+
+        <!-- Empty State (hidden when items exist) -->
+        <div id="empty-state" class="hidden rounded border border-dark-outline-variant bg-dark-surface-container-low p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-display-lg-mobile text-dark-outline" aria-hidden="true">imagesmode</span>
+          <p class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">No hay imágenes cargadas</p>
+          <p class="text-body-sm text-dark-on-surface-variant max-w-xs text-pretty" data-design-text-token="body-sm">
+            Agrega una o más imágenes con buen contraste, o importa un archivo .mind compilado.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Action Dock -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 bg-dark-surface border-t border-dark-outline-variant">
+      <div class="max-w-lg mx-auto px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="compile-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="flex-1 min-h-12 px-gutter-xl py-gutter-md rounded bg-dark-primary-container text-dark-on-primary-container inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change hover:bg-dark-primary active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+            <span id="compile-btn-label" class="font-label text-label-lg" data-design-text-token="label-lg">Compilar y abrir cámara</span>
+          </button>
+
+          <button id="download-mind-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden min-h-12 px-gutter-md py-gutter-md rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-dark-surface-container-highest active:scale-95" aria-label="Descargar archivo .mind">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">.mind</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const targetList = document.getElementById('target-list');
+      const emptyState = document.getElementById('empty-state');
+      const headerCount = document.getElementById('header-count');
+      const compileBtn = document.getElementById('compile-btn');
+      const compileBtnLabel = document.getElementById('compile-btn-label');
+      const downloadBtn = document.getElementById('download-mind-btn');
+      const dirtyBadge = document.getElementById('dirty-badge');
+      const progressSection = document.getElementById('progress-section');
+      const progressLabel = document.getElementById('progress-label');
+      const progressPercent = document.getElementById('progress-percent');
+      const progressFill = document.getElementById('progress-fill');
+      const addImagesInput = document.getElementById('add-images-input');
+      const importMindInput = document.getElementById('import-mind-input');
+
+      let isCompiled = false;
+      let isCompiling = false;
+
+      function updateCounts() {
+        const cards = targetList.querySelectorAll('article');
+        const count = cards.length;
+        cards.forEach((card, idx) => {
+          const badge = card.querySelector('.target-index');
+          if (badge) badge.textContent = `#${idx + 1}`;
+        });
+        headerCount.textContent = `${count} ${count === 1 ? 'imagen' : 'imágenes'} · máx. 1000 px`;
+        emptyState.classList.toggle('hidden', count > 0);
+        compileBtn.disabled = count === 0 || isCompiling;
+      }
+
+      function markDirty() {
+        isCompiled = false;
+        downloadBtn.classList.add('hidden');
+        dirtyBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm';
+        dirtyBadge.innerHTML = '<span data-design-text-token="label-sm">Sin compilar</span>';
+        compileBtnLabel.textContent = 'Compilar y abrir cámara';
+      }
+
+      function markCompiled(labelText) {
+        isCompiled = true;
+        downloadBtn.classList.remove('hidden');
+        dirtyBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm';
+        dirtyBadge.innerHTML = `<span data-design-text-token="label-sm">${labelText || 'Target listo'}</span>`;
+        compileBtnLabel.textContent = 'Abrir cámara AR';
+      }
+
+      targetList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.remove-btn');
+        if (!btn || isCompiling) return;
+        const card = btn.closest('article');
+        if (card) {
+          card.remove();
+          markDirty();
+          updateCounts();
+        }
+      });
+
+      addImagesInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        files.forEach((file) => {
+          const url = URL.createObjectURL(file);
+          const idx = targetList.querySelectorAll('article').length + 1;
+          const cleanName = file.name.replace(/\.[^.]+$/, '');
+          const article = document.createElement('article');
+          article.setAttribute('data-component-id', 'card-outlined');
+          article.setAttribute('data-component-type', 'card');
+          article.setAttribute('data-component-variant', 'outlined');
+          article.className = 'bg-dark-surface-container rounded border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md';
+          article.innerHTML = `
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-20 rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden shrink-0">
+                <img src="${url}" alt="Miniatura de ${cleanName}" class="w-full h-auto object-cover block">
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-highest text-dark-on-surface font-mono text-mono-sm tabular-nums">
+                    <span class="target-index">#${idx}</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">≤1000 px</span>
+                </div>
+                <p class="text-body-sm text-dark-on-surface-variant truncate">${file.name}</p>
+              </div>
+              <button type="button" aria-label="Quitar imagen" class="remove-btn w-11 h-11 rounded bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant inline-flex items-center justify-center shrink-0 hover:text-dark-error">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs w-full">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Nombre visible</span>
+                <input type="text" value="${cleanName}" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-body-md text-dark-on-surface">
+              </label>
+              <label class="flex flex-col gap-gutter-xs w-full">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Texto opcional</span>
+                <input type="text" value="" placeholder="Descripción breve al detectar" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-body-md text-dark-on-surface placeholder:text-dark-outline">
+              </label>
+            </div>
+          `;
+          targetList.appendChild(article);
+        });
+        markDirty();
+        updateCounts();
+        addImagesInput.value = '';
+      });
+
+      importMindInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        markCompiled(`.mind importado (${file.name})`);
+        progressSection.classList.add('hidden');
+        importMindInput.value = '';
+      });
+
+      compileBtn.addEventListener('click', () => {
+        if (isCompiling) return;
+        if (isCompiled) {
+          progressSection.classList.remove('hidden');
+          progressLabel.textContent = 'Target en caché reutilizado';
+          progressPercent.textContent = '100 %';
+          progressFill.classList.remove('animate-pulse', 'bg-dark-secondary');
+          progressFill.classList.add('bg-success');
+          progressFill.style.width = '100%';
+          return;
+        }
+
+        isCompiling = true;
+        updateCounts();
+        progressSection.classList.remove('hidden');
+        progressLabel.textContent = 'Preparando compilador…';
+        progressPercent.textContent = 'WebGL';
+        progressFill.className = 'h-full bg-dark-secondary rounded-full animate-pulse';
+        progressFill.style.width = '30%';
+
+        let pct = 0;
+        setTimeout(() => {
+          progressFill.classList.remove('animate-pulse', 'bg-dark-secondary');
+          progressFill.classList.add('bg-dark-primary-container');
+          const timer = setInterval(() => {
+            pct += 14;
+            if (pct >= 100) {
+              pct = 100;
+              clearInterval(timer);
+              progressLabel.textContent = 'Compilación completada (548 kB)';
+              progressPercent.textContent = '100 %';
+              progressFill.style.width = '100%';
+              progressFill.classList.remove('bg-dark-primary-container');
+              progressFill.classList.add('bg-success');
+              isCompiling = false;
+              markCompiled('Target listo');
+              updateCounts();
+            } else {
+              progressLabel.textContent = pct < 55 ? 'Extrayendo características…' : 'Generando tracking…';
+              progressPercent.textContent = `${pct} %`;
+              progressFill.style.width = `${pct}%`;
+            }
+          }, 180);
+        }, 700);
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        const original = downloadBtn.innerHTML;
+        downloadBtn.innerHTML = '<span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check</span><span class="font-label text-label-sm">Guardado</span>';
+        setTimeout(() => { downloadBtn.innerHTML = original; }, 1600);
+      });
+
+      updateCounts();
+    })();
+  </script>
+
+
+</body></html>

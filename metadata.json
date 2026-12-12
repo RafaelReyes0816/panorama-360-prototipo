@@ -1,0 +1,6 @@
+{
+  "name": "Probador AR",
+  "description": "Editor de imágenes objetivo, compilador .mind y visor de cámara 360° y Portal AR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
