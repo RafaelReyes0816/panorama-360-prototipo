@@ -157,9 +157,17 @@ export function useDeviceOrientation({
     lastOrientationRef.current = null;
     setStatus('requesting');
 
+    // Subscribe immediately. Some Chrome builds resolve `denied` (or throw)
+    // even though orientation events are still delivered, and iOS simply
+    // withholds events until the permission is granted. Listening first means
+    // we never miss events while the permission result is being resolved.
+    window.addEventListener('deviceorientation', handleOrientation);
+    listeningRef.current = true;
+    setEnabled(true);
+
     // Remember whether the browser explicitly denied the permission. The
-    // permission result alone is not fatal: we still subscribe and only report
-    // "denied" if no orientation events reach us.
+    // permission result alone is not fatal: we only report "denied" if no
+    // orientation events reach us.
     let permissionDenied = false;
     const orientationEvent = DeviceOrientationEvent as DeviceOrientationEventWithPermission;
     if (typeof orientationEvent.requestPermission === 'function') {
@@ -174,11 +182,6 @@ export function useDeviceOrientation({
     }
 
     if (requestId !== requestIdRef.current || !mountedRef.current) return;
-
-    lastOrientationRef.current = null;
-    window.addEventListener('deviceorientation', handleOrientation);
-    listeningRef.current = true;
-    setEnabled(true);
 
     // If no events arrive, surface the most useful status. This also covers
     // desktops that expose the API but have no sensor.
