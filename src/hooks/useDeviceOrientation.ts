@@ -5,7 +5,8 @@ export type DeviceOrientationStatus =
   | 'requesting'
   | 'active'
   | 'denied'
-  | 'unavailable';
+  | 'unavailable'
+  | 'insecure';
 
 export interface DeviceOrientationDelta {
   deltaAlpha: number;
@@ -24,7 +25,7 @@ interface UseDeviceOrientationResult {
   disable: () => void;
 }
 
-const NO_EVENT_TIMEOUT_MS = 1500;
+const NO_EVENT_TIMEOUT_MS = 2200;
 const DEAD_ZONE_DEG = 0.12;
 
 type DeviceOrientationEventWithPermission = typeof DeviceOrientationEvent & {
@@ -39,10 +40,21 @@ function shortestAngleDelta(from: number, to: number): number {
   return delta;
 }
 
+function isSecureContext(): boolean {
+  if (typeof window === 'undefined') return false;
+  // `isSecureContext` is undefined only on very old browsers; assume secure
+  // in that case rather than blocking the feature.
+  return window.isSecureContext !== false;
+}
+
 /**
- * Subscribes to device orientation only after a user gesture (required by
- * iOS 13+). Deltas are expressed in degrees; the first event establishes the
- * reference position and does not move the view.
+ * Subscribes to device orientation. On iOS 13+ `requestPermission()` is
+ * required and must be called from a user gesture. Chrome for Android also
+ * exposes `requestPermission()`, but some builds resolve `denied` (or throw)
+ * even though `deviceorientation` events are still delivered, so we subscribe
+ * regardless and let the arrival of events decide whether the mode works.
+ * Deltas are expressed in degrees; the first event establishes the reference
+ * position and does not move the view.
  */
 export function useDeviceOrientation({
   onDelta,
@@ -50,9 +62,11 @@ export function useDeviceOrientation({
   const supported =
     typeof window !== 'undefined' && typeof DeviceOrientationEvent !== 'undefined';
 
-  const [status, setStatus] = useState<DeviceOrientationStatus>(
-    supported ? 'idle' : 'unavailable'
-  );
+  const [status, setStatus] = useState<DeviceOrientationStatus>(() => {
+    if (!supported) return 'unavailable';
+    if (!isSecureContext()) return 'insecure';
+    return 'idle';
+  });
   const [enabled, setEnabled] = useState(false);
 
   const onDeltaRef = useRef(onDelta);
@@ -122,7 +136,9 @@ export function useDeviceOrientation({
     stopListening();
     if (mountedRef.current) {
       setEnabled(false);
-      setStatus(supported ? 'idle' : 'unavailable');
+      if (!supported) setStatus('unavailable');
+      else if (!isSecureContext()) setStatus('insecure');
+      else setStatus('idle');
     }
   }, [stopListening, supported]);
 
@@ -131,25 +147,29 @@ export function useDeviceOrientation({
       setStatus('unavailable');
       return;
     }
+    if (!isSecureContext()) {
+      setStatus('insecure');
+      return;
+    }
 
     const requestId = ++requestIdRef.current;
     stopListening();
+    lastOrientationRef.current = null;
     setStatus('requesting');
 
+    // Remember whether the browser explicitly denied the permission. The
+    // permission result alone is not fatal: we still subscribe and only report
+    // "denied" if no orientation events reach us.
+    let permissionDenied = false;
     const orientationEvent = DeviceOrientationEvent as DeviceOrientationEventWithPermission;
     if (typeof orientationEvent.requestPermission === 'function') {
       try {
         const permission = await orientationEvent.requestPermission();
         if (requestId !== requestIdRef.current || !mountedRef.current) return;
-        if (permission !== 'granted') {
-          setStatus('denied');
-          return;
-        }
+        if (permission !== 'granted') permissionDenied = true;
       } catch {
-        if (requestId === requestIdRef.current && mountedRef.current) {
-          setStatus('denied');
-        }
-        return;
+        if (requestId !== requestIdRef.current || !mountedRef.current) return;
+        permissionDenied = true;
       }
     }
 
@@ -160,15 +180,17 @@ export function useDeviceOrientation({
     listeningRef.current = true;
     setEnabled(true);
 
-    // Some desktops expose the API but never emit events; fall back to touch.
+    // If no events arrive, surface the most useful status. This also covers
+    // desktops that expose the API but have no sensor.
     timeoutRef.current = window.setTimeout(() => {
       timeoutRef.current = null;
       if (requestId !== requestIdRef.current || lastOrientationRef.current) return;
       stopListening();
-      if (mountedRef.current) {
-        setEnabled(false);
-        setStatus('unavailable');
-      }
+      if (!mountedRef.current) return;
+      setEnabled(false);
+      if (!isSecureContext()) setStatus('insecure');
+      else if (permissionDenied) setStatus('denied');
+      else setStatus('unavailable');
     }, NO_EVENT_TIMEOUT_MS);
   }, [supported, stopListening, handleOrientation]);
 

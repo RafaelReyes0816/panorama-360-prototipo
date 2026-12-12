@@ -353,12 +353,22 @@ export const CameraView: React.FC<CameraViewProps> = ({
                   Este dispositivo no soporta control por movimiento.
                 </span>
               )}
+              {motionSupported && motionStatus === 'insecure' && (
+                <span
+                  role="status"
+                  className="font-label text-label-sm text-dark-error text-center max-w-xs"
+                >
+                  El sensor requiere HTTPS. Abre la app con https://.
+                </span>
+              )}
               {motionSupported && motionStatus === 'denied' && (
                 <span
                   role="status"
                   className="font-label text-label-sm text-dark-error text-center max-w-xs"
                 >
-                  Permiso de movimiento denegado. Puedes explorar con el dedo.
+                  Permiso de movimiento denegado. En Chrome toca el candado →
+                  Permisos y permite «Sensores de movimiento». También puedes
+                  explorar con el dedo.
                 </span>
               )}
               {motionSupported && motionStatus === 'unavailable' && (

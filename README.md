@@ -49,6 +49,13 @@ La primera vez el navegador mostrará una advertencia por el certificado autofir
 4. Entra a la cámara y pulsa **Activar cámara real** (pestaña **Guía**).
 5. En **Vista 360°** pulsa **Activar movimiento** y mueve el celular para mirar alrededor. En iPhone/iPad Safari aparecerá un permiso de movimiento que debes aceptar. Si no hay sensor o lo deniegas, sigue funcionando el arrastre con el dedo.
 
+## Solución de problemas con el movimiento
+
+- **Android Chrome:** si al pulsar **Activar movimiento** sale «Permiso de movimiento denegado», toca el candado de la barra de direcciones → **Permisos** → **Sensores de movimiento** → **Permitir**, y vuelve a intentarlo. También revisa que no tengas activado el modo **Sensores desactivados** en los ajustes rápidos de Android.
+- **Safari en iOS:** acepta el diálogo de movimiento. Si lo rechazaste, ve a **Ajustes → Safari → Acceso a movimiento y orientación** y actívalo.
+- Debe abrirse con `https://`. En `http://` el navegador bloquea los sensores.
+- La app no requiere el giroscopio para funcionar: si no está disponible, el arrastre táctil sigue activo.
+
 ## Estructura
 
 - `src/App.tsx`: estado global y máquina de pantallas (`editor | loading | camera`).
